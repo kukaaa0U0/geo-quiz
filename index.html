@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Геотест — лабораторная работа</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Геотест по картам</h1>
+  <nav>
+    <button id="nav-setup" class="active">Тестирование</button>
+    <button id="nav-builder">Конструктор карт</button>
+  </nav>
+</header>
+<main>
+  <section id="view-setup">
+    <h2>Настройка тестирования</h2>
+    <p class="muted">Выберите готовый шаблон или карту, созданную в конструкторе.</p>
+    <label>Карта<br><select id="map-select"></select></label>
+    <p id="map-summary" class="muted"></p>
+    <label>Количество вопросов<br>
+      <input id="question-count" type="number" min="1" max="50" value="5">
+    </label>
+    <label>Кандидатов на вопрос<br>
+      <input id="candidate-count" type="number" min="2" value="4">
+    </label>
+    <label>Время на вопрос, секунды<br>
+      <input id="time-limit" type="number" min="0" max="300" value="20">
+    </label>
+    <p class="muted">0 секунд — без ограничения времени.</p>
+    <button id="start-test" class="primary">Начать тестирование</button>
+    <p id="setup-error" class="status fail"></p>
+  </section>
+
+  <section id="view-test" hidden>
+    <div class="test-bar">
+      <strong id="question-number"></strong>
+      <span class="timer" id="timer"></span>
+      <button id="finish-early" class="danger">Завершить досрочно</button>
+    </div>
+    <h2 id="question-title"></h2>
+    <p class="muted">Названия кандидатов скрыты. Кликните по нужной точке: программа выберет ближайший к клику кандидат.</p>
+    <div class="map-wrap">
+      <img id="test-map" class="map-img" alt="Фрагмент карты">
+      <div id="test-dots" class="dots"></div>
+    </div>
+    <p id="answer-status" class="status"></p>
+    <button id="next-question" class="primary" hidden>Следующий вопрос</button>
+  </section>
+
+  <section id="view-result" hidden>
+    <h2>Результат тестирования</h2>
+    <p id="result-summary" class="summary"></p>
+    <div id="result-table"></div>
+    <p><button id="restart" class="primary">Пройти ещё раз</button></p>
+  </section>
+
+  <section id="view-builder" hidden>
+    <h2>Конструктор карт</h2>
+    <fieldset>
+      <legend>1. Загрузка изображения</legend>
+      <label>Название карты <input id="builder-name" placeholder="Моя карта"></label><br>
+      <input id="builder-file" type="file" accept="image/*">
+      <span id="builder-size" class="muted"></span>
+    </fieldset>
+    <fieldset>
+      <legend>2. Географические границы изображения</legend>
+      <label>Северная широта <input id="tl-lat" type="number" step="any" placeholder="70"></label>
+      <label>Западная долгота <input id="tl-lon" type="number" step="any" placeholder="28"></label><br>
+      <label>Южная широта <input id="br-lat" type="number" step="any" placeholder="66"></label>
+      <label>Восточная долгота <input id="br-lon" type="number" step="any" placeholder="41.5"></label>
+      <label>Проекция
+        <select id="builder-projection">
+          <option value="linear">Линейная / своя схема</option>
+          <option value="mercator">Меркатора / скриншот интернет-карты</option>
+        </select>
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Пункты на карте</legend>
+      <label>Название пункта <input id="point-name" placeholder="Название города"></label>
+      <p id="builder-hint" class="status">Загрузите изображение и заполните границы.</p>
+      <div class="map-wrap">
+        <img id="builder-map" class="map-img" alt="Создаваемая карта">
+        <div id="builder-dots" class="dots"></div>
+      </div>
+      <ul id="points-list"></ul>
+    </fieldset>
+    <button id="save-map" class="primary" disabled>Сохранить карту в браузере</button>
+    <button id="reset-builder">Очистить конструктор</button>
+    <h3>Сохранённые пользовательские карты</h3>
+    <ul id="saved-list"></ul>
+  </section>
+</main>
+
+
+<script src="js/core.js"></script>
+<script src="js/builder.js"></script>
+<script src="js/test.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

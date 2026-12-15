@@ -22,6 +22,7 @@ function setBuilderHint(text, ok = true) {
   $("builder-hint").className = "status " + (ok ? "ok" : "fail");
 }
 
+// Считывает и проверяет географические границы углов карты, название и проекцию.
 function readBuilderCorners() {
   const values = ["tl-lat", "tl-lon", "br-lat", "br-lon"].map((id) => parseFloat($(id).value));
   if (values.some(Number.isNaN)) {
@@ -43,6 +44,7 @@ function readBuilderCorners() {
   renderBuilder();
 }
 
+// Отрисовывает маркеры точек на превью карты и обновляет список пунктов под ней.
 function renderBuilder() {
   const layer = $("builder-dots");
   const list = $("points-list");
@@ -85,6 +87,7 @@ function renderBuilder() {
     : "Введите название пункта и кликните по его месту на карте. Нужно минимум 2 пункта.");
 }
 
+// Полностью сбрасывает состояние конструктора и очищает все поля формы.
 function resetBuilder() {
   builder = emptyBuilder();
   builderPointId = 1;
@@ -99,6 +102,7 @@ function resetBuilder() {
   renderBuilder();
 }
 
+// Выводит список ранее сохранённых пользовательских карт с кнопкой удаления.
 function renderSavedList() {
   const list = $("saved-list");
   list.innerHTML = "";
@@ -124,6 +128,7 @@ function renderSavedList() {
   }
 }
 
+// Привязывает обработчики событий к элементам конструктора: загрузка файла, клики по карте и сохранение.
 function initBuilder() {
   for (const id of ["builder-name", "tl-lat", "tl-lon", "br-lat", "br-lon", "builder-projection"]) {
     $(id).addEventListener("input", readBuilderCorners);
